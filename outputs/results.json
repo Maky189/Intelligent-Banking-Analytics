@@ -1,0 +1,487 @@
+{
+  "p1_profile": {
+    "n_clients": 4500,
+    "n_accounts": 4500,
+    "pct_female": 49.1,
+    "pct_male": 50.9,
+    "avg_age": 44.6,
+    "avg_balance_mean": 36667.9,
+    "avg_balance_median": 34696.5,
+    "avg_transactions": 234.7,
+    "avg_financial_volume": 1390620.8,
+    "pct_with_loan": 15.2,
+    "pct_with_card": 19.8,
+    "n_regions": 8,
+    "avg_services_used": 1.1
+  },
+  "p2_segmentation": {
+    "best_k": 4,
+    "silhouette_optimal_k": 2,
+    "silhouette_kmeans": 0.228,
+    "silhouette_hierarchical": 0.219,
+    "dbscan_clusters": 4,
+    "dbscan_noise_frac": 0.025,
+    "som": {
+      "n_som_nodes": 9,
+      "grid": "3x3"
+    },
+    "most_profitable_segment": 3,
+    "highest_risk_segment": 1,
+    "segment_profiles": [
+      {
+        "segment": 3,
+        "size": 1332,
+        "avg_age": 38.93,
+        "avg_balance": 48219.27,
+        "avg_volume": 1951630.34,
+        "avg_txn": 241.6,
+        "loan_rate": 0.0,
+        "default_rate": NaN,
+        "card_rate": 0.45,
+        "avg_services": 0.67,
+        "profitability_index": 100.0
+      },
+      {
+        "segment": 1,
+        "size": 682,
+        "avg_age": 40.4,
+        "avg_balance": 44935.23,
+        "avg_volume": 2324703.42,
+        "avg_txn": 280.87,
+        "loan_rate": 1.0,
+        "default_rate": 0.11,
+        "card_rate": 0.25,
+        "avg_services": 1.81,
+        "profitability_index": 95.7
+      },
+      {
+        "segment": 0,
+        "size": 657,
+        "avg_age": 40.02,
+        "avg_balance": 40242.73,
+        "avg_volume": 1817152.39,
+        "avg_txn": 329.58,
+        "loan_rate": 0.0,
+        "default_rate": NaN,
+        "card_rate": 0.16,
+        "avg_services": 1.86,
+        "profitability_index": 88.2
+      },
+      {
+        "segment": 2,
+        "size": 1829,
+        "avg_age": 51.98,
+        "avg_balance": 23888.47,
+        "avg_volume": 480538.59,
+        "avg_txn": 178.47,
+        "loan_rate": 0.0,
+        "default_rate": NaN,
+        "card_rate": 0.01,
+        "avg_services": 0.88,
+        "profitability_index": 46.8
+      }
+    ]
+  },
+  "p8_geographic": {
+    "n_districts": 77,
+    "correlations": {
+      "unemployment_vs_default_rate": {
+        "pearson_r": 0.038,
+        "p_value": 0.7406
+      },
+      "avg_salary_vs_avg_balance": {
+        "pearson_r": 0.021,
+        "p_value": 0.8575
+      },
+      "crime_rate_vs_services": {
+        "pearson_r": 0.057,
+        "p_value": 0.6209
+      }
+    },
+    "highest_default_district": "Sokolov",
+    "highest_balance_district": "Nymburk",
+    "corr_unemp_default": 0.038,
+    "corr_salary_balance": 0.021,
+    "corr_salary_cardrate": 0.11
+  },
+  "p9_recommendation": {
+    "auc_card": 0.855,
+    "auc_loan": 0.927,
+    "auc_premium": 0.857,
+    "recommendation_counts": {
+      "maintain_relationship": 1888,
+      "contactless_debit_card": 1679,
+      "savings_investment_product": 937,
+      "personal_loan": 486,
+      "upgrade_to_gold": 465,
+      "credit_card:gold": 456,
+      "credit_card:classic": 387
+    },
+    "n_clients_with_action": 2612,
+    "top_card_drivers": {
+      "avg_balance": 1.9158717682576365,
+      "n_orders": 0.37823067174873903,
+      "financial_volume": -0.3766765415408026,
+      "n_services_used": -0.30269615357773344,
+      "monthly_trans_freq": -0.26321594666235604
+    }
+  },
+  "p5_anomaly": {
+    "account_level": {
+      "iso_flagged": 135,
+      "lof_flagged": 135,
+      "pca_flagged": 135,
+      "consensus_2plus": 50,
+      "consensus_frac": 0.0111
+    },
+    "transaction_level": {
+      "n_transactions": 1056320,
+      "flagged_txn": 44675,
+      "flagged_rate": 0.04229
+    }
+  },
+  "p3_classification": {
+    "scores": {
+      "RandomForest": {
+        "accuracy": 0.9378,
+        "f1_macro": 0.9379
+      },
+      "XGBoost": {
+        "accuracy": 0.9307,
+        "f1_macro": 0.9307
+      },
+      "SVM": {
+        "accuracy": 0.952,
+        "f1_macro": 0.9521
+      },
+      "NeuralNet": {
+        "accuracy": 0.9573,
+        "f1_macro": 0.9574
+      }
+    },
+    "best_model": "NeuralNet",
+    "class_distribution": {
+      "Risk": 1125,
+      "Excellent": 1125,
+      "Regular": 1125,
+      "Good": 1125
+    },
+    "top_features": {
+      "avg_balance": 0.2293,
+      "financial_volume": 0.1463,
+      "monthly_trans_freq": 0.1099,
+      "std_balance": 0.0833,
+      "last_balance": 0.0694,
+      "net_cashflow": 0.0685,
+      "credit_debit_ratio": 0.0486,
+      "n_transactions": 0.0399
+    },
+    "report": {
+      "Excellent": {
+        "precision": 0.9712230215827338,
+        "recall": 0.9608540925266904,
+        "f1-score": 0.9660107334525939,
+        "support": 281.0
+      },
+      "Good": {
+        "precision": 0.9608540925266904,
+        "recall": 0.9608540925266904,
+        "f1-score": 0.9608540925266904,
+        "support": 281.0
+      },
+      "Regular": {
+        "precision": 0.9347079037800687,
+        "recall": 0.9645390070921985,
+        "f1-score": 0.9493891797556719,
+        "support": 282.0
+      },
+      "Risk": {
+        "precision": 0.9636363636363636,
+        "recall": 0.9430604982206405,
+        "f1-score": 0.9532374100719424,
+        "support": 281.0
+      },
+      "accuracy": 0.9573333333333334,
+      "macro avg": {
+        "precision": 0.9576053453814641,
+        "recall": 0.957326922591555,
+        "f1-score": 0.9573728539517246,
+        "support": 1125.0
+      },
+      "weighted avg": {
+        "precision": 0.9575849921000407,
+        "recall": 0.9573333333333334,
+        "f1-score": 0.9573657573524392,
+        "support": 1125.0
+      }
+    }
+  },
+  "p4_credit_scoring": {
+    "n_loans": 682,
+    "bad_rate": 0.1114,
+    "scores": {
+      "LogReg": {
+        "accuracy": 0.878,
+        "precision": 0.4737,
+        "recall": 0.7826,
+        "f1": 0.5902,
+        "roc_auc": 0.8715
+      },
+      "RandomForest": {
+        "accuracy": 0.9415,
+        "precision": 0.8667,
+        "recall": 0.5652,
+        "f1": 0.6842,
+        "roc_auc": 0.9123
+      },
+      "XGBoost": {
+        "accuracy": 0.9415,
+        "precision": 0.8667,
+        "recall": 0.5652,
+        "f1": 0.6842,
+        "roc_auc": 0.9204
+      }
+    },
+    "best_model": "XGBoost",
+    "cv_auc_mean": 0.9273,
+    "cv_auc_std": 0.053
+  },
+  "p6_forecast": {
+    "target_avg_balance": {
+      "scores": {
+        "LinearRegression": {
+          "RMSE": 7990.89,
+          "MAE": 6257.42,
+          "MAPE": 20.41,
+          "R2": 0.7089
+        },
+        "RandomForest": {
+          "RMSE": 7473.62,
+          "MAE": 5739.16,
+          "MAPE": 18.12,
+          "R2": 0.7454
+        },
+        "GradientBoosting": {
+          "RMSE": 7349.89,
+          "MAE": 5688.76,
+          "MAPE": 17.93,
+          "R2": 0.7537
+        }
+      },
+      "best_model": "GradientBoosting"
+    },
+    "target_financial_volume": {
+      "scores": {
+        "LinearRegression": {
+          "RMSE": 1005659.01,
+          "MAE": 739262.37,
+          "MAPE": 111.47,
+          "R2": 0.3844
+        },
+        "RandomForest": {
+          "RMSE": 991645.64,
+          "MAE": 678729.82,
+          "MAPE": 111.72,
+          "R2": 0.4015
+        },
+        "GradientBoosting": {
+          "RMSE": 964672.45,
+          "MAE": 657045.91,
+          "MAPE": 108.61,
+          "R2": 0.4336
+        }
+      },
+      "best_model": "GradientBoosting"
+    },
+    "value_drivers": {
+      "avg_trans_amount": 0.7533,
+      "monthly_trans_freq": 0.0613,
+      "has_card": 0.0389,
+      "n_cards": 0.0347,
+      "total_order_amount": 0.0312,
+      "n_credit": 0.015,
+      "n_transactions": 0.0132,
+      "n_debit": 0.0117
+    }
+  },
+  "p7_association": {
+    "n_frequent_itemsets_apriori": 877,
+    "n_frequent_itemsets_fpgrowth": 877,
+    "n_rules": 5467,
+    "question_answers": {
+      "gold_card_to_loan": {
+        "support": 0.0036,
+        "confidence": 0.182,
+        "lift": 1.2
+      },
+      "high_balance_to_multiservice": {
+        "support": 0.102,
+        "confidence": 0.306,
+        "lift": 1.343
+      },
+      "region_to_default_top": {
+        "region_north Moravia": {
+          "support": 0.0042,
+          "confidence": 0.025,
+          "lift": 1.452
+        }
+      }
+    },
+    "top_rules": [
+      {
+        "antecedents": "bal_high, has_loan, high_activity, uses_orders",
+        "consequents": "good_loan, vol_high",
+        "support": 0.061,
+        "confidence": 0.784,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "good_loan, uses_orders, vol_high",
+        "consequents": "bal_high, has_loan, high_activity",
+        "support": 0.061,
+        "confidence": 0.723,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "good_loan, vol_high",
+        "consequents": "bal_high, has_loan, high_activity, uses_orders",
+        "support": 0.061,
+        "confidence": 0.723,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "bal_high, has_loan, high_activity",
+        "consequents": "good_loan, uses_orders, vol_high",
+        "support": 0.061,
+        "confidence": 0.784,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "good_loan, vol_high",
+        "consequents": "bal_high, has_loan, high_activity",
+        "support": 0.061,
+        "confidence": 0.723,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "bal_high, has_loan, high_activity",
+        "consequents": "good_loan, vol_high",
+        "support": 0.061,
+        "confidence": 0.784,
+        "lift": 9.237
+      },
+      {
+        "antecedents": "good_loan, high_activity, vol_high",
+        "consequents": "bal_high, has_loan, uses_orders",
+        "support": 0.061,
+        "confidence": 0.75,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "bal_high, has_loan",
+        "consequents": "good_loan, high_activity, uses_orders, vol_high",
+        "support": 0.061,
+        "confidence": 0.724,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "bal_high, has_loan, uses_orders",
+        "consequents": "good_loan, high_activity, vol_high",
+        "support": 0.061,
+        "confidence": 0.724,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "good_loan, high_activity, uses_orders, vol_high",
+        "consequents": "bal_high, has_loan",
+        "support": 0.061,
+        "confidence": 0.75,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "good_loan, high_activity, vol_high",
+        "consequents": "bal_high, has_loan",
+        "support": 0.061,
+        "confidence": 0.75,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "bal_high, has_loan",
+        "consequents": "good_loan, high_activity, vol_high",
+        "support": 0.061,
+        "confidence": 0.724,
+        "lift": 8.858
+      },
+      {
+        "antecedents": "bal_high, has_loan, uses_orders",
+        "consequents": "good_loan, vol_high",
+        "support": 0.063,
+        "confidence": 0.748,
+        "lift": 8.812
+      },
+      {
+        "antecedents": "bal_high, has_loan",
+        "consequents": "good_loan, uses_orders, vol_high",
+        "support": 0.063,
+        "confidence": 0.748,
+        "lift": 8.812
+      },
+      {
+        "antecedents": "good_loan, vol_high",
+        "consequents": "bal_high, has_loan, uses_orders",
+        "support": 0.063,
+        "confidence": 0.746,
+        "lift": 8.812
+      }
+    ]
+  },
+  "extra_temporal": {
+    "cutoff_date": "1996-01-02",
+    "base_sizes": {
+      "PKDD99": 2252,
+      "PKDD2000": 2248
+    },
+    "profile_by_base": [
+      {
+        "base": "PKDD2000",
+        "n": 2248,
+        "avg_age": 44.68,
+        "avg_balance": 35554.82,
+        "avg_txn": 137.64,
+        "loan_rate": 0.16,
+        "default_rate": 0.08,
+        "card_rate": 0.19,
+        "services": 1.11
+      },
+      {
+        "base": "PKDD99",
+        "n": 2252,
+        "avg_age": 44.55,
+        "avg_balance": 37778.93,
+        "avg_txn": 331.66,
+        "loan_rate": 0.15,
+        "default_rate": 0.15,
+        "card_rate": 0.2,
+        "services": 1.09
+      }
+    ],
+    "auc_within_pkdd99": 0.867,
+    "auc_within_pkdd2000": 0.964,
+    "auc_train99_test2000": 0.943,
+    "auc_train2000_test99": 0.883,
+    "top_features_pkdd99": {
+      "n_orders": 0.103,
+      "pre_min_balance": 0.094,
+      "pre_net_cashflow": 0.081,
+      "loan_payment": 0.066,
+      "pre_avg_balance": 0.063
+    },
+    "top_features_pkdd2000": {
+      "pre_net_cashflow": 0.15,
+      "pre_min_balance": 0.11,
+      "loan_to_salary": 0.077,
+      "pre_credit_debit_ratio": 0.071,
+      "pre_std_balance": 0.07
+    }
+  }
+}
